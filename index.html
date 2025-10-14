@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offnet Booking Dashboard</title>
+  <style>
+    :root {
+      --oxford-blue: #002147;
+      --light-gray: #f4f4f4;
+      --white: #ffffff;
+      --danger: #d9534f;
+      --accent: #007bff;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--light-gray);
+      color: #333;
+    }
+
+    header {
+      background-color: var(--danger);
+      color: var(--white);
+      padding: 1rem;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 1rem;
+    }
+
+    .table-section, .details-section {
+      flex: 1;
+      min-width: 300px;
+      padding: 1rem;
+      background-color: var(--white);
+      margin: 0.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: var(--oxford-blue);
+      margin-bottom: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: var(--oxford-blue);
+      color: var(--white);
+    }
+
+    .view-btn {
+      background-color: var(--oxford-blue);
+      color: var(--white);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .view-btn:hover {
+      background-color: var(--oxford-blue);
+    }
+
+    .details-section img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .profile-pic {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 50%;
+    }
+
+    .action-buttons {
+      margin-top: 1rem;
+    }
+
+    .action-buttons button {
+      background-color: var(--oxford-blue);
+      color: var(--white);
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 4px;
+      margin-right: 0.5rem;
+      cursor: pointer;
+    }
+
+    .action-buttons button:hover {
+      background-color: #001530;
+    }
+  </style>
+</head>
+<body>
+
+  <header>SOS ALERT: +256 772 123456 — Near Kampala Northern Bypass</header>
+
+  <div class="container">
+    <!-- Booking Table -->
+    <div class="table-section">
+      <h2>Offnet Booking Requests</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Passenger</th>
+            <th>Route</th>
+            <th>Time Stamp</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>John Doe</td>
+            <td>Mbarara → Kampala</td>
+            <td>2023-10-27 10:00</td>
+            <td>Completed</td>
+            <td><button class="view-btn" onclick="showDetails('John Doe')">View</button></td>
+          </tr>
+          <tr>
+            <td>
+              <div style="display: flex; align-items: center;">
+            
+                <span style="margin-left: 0.5rem;">Jane Smith</span>
+              </div>
+            </td>
+            <td>Kampala → Entebbe</td>
+            <td>2023-10-27 10:00</td>
+            <td>Completed</td>
+            <td><button class="view-btn" onclick="showDetails('Jane Smith')">View</button></td>
+          </tr>
+          <tr>
+            <td>Peter Jones</td>
+            <td>Jinja → Kampala</td>
+            <td>2023-10-27 10:00</td>
+            <td>Completed</td>
+            <td><button class="view-btn" onclick="showDetails('Peter Jones')">View</button></td>
+          </tr>
+          <tr>
+            <td>Mary Wills</td>
+            <td>Kampala → Gulu</td>
+            <td>2023-10-27 10:00</td>
+            <td>Completed</td>
+            <td><button class="view-btn" onclick="showDetails('Mary Wills')">View</button></td>
+          </tr>
+          <tr>
+            <td>David Brown</td>
+            <td>Kampala → Fort Portal</td>
+            <td>2023-10-27 10:00</td>
+            <td>Completed</td>
+            <td><button class="view-btn" onclick="showDetails('David Brown')">View</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Request Details -->
+    <div class="details-section" id="details">
+      <h2>Request Details</h2>
+      <img src="pro.jpg" alt="Booking Snapshot" />
+      <div id="details-content">
+        <p><strong>Passenger:</strong> Jane Smith</p>
+        <p><strong>Contact:</strong> +256 772 123456</p>
+        <p><strong>Transport:</strong> Minibus</p>
+        <p><strong>From:</strong> Kampala</p>
+        <p><strong>To:</strong> Entebbe</p>
+        <p><strong>Time:</strong> 2023-10-27 10:00</p>
+        <p><strong>Notes:</strong> One large suitcase.</p>
+        <p><strong>Driver:</strong> Alex Mukisa</p>
+        <p><strong>Matatu:</strong> UBA 123X</p>
+        <p><strong>Status:</strong> Completed</p>
+        <p><strong>Status Time:</strong> 2023-10-27 10:00</p>
+        <div class="action-buttons">
+          <button>Mark as Completed</button>
+          <button>Decline</button>
+      
+          
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showDetails(name) {
+      const details = {
+        "John Doe": {
+          contact: "+256 772 111111",
+          transport: "Minibus",
+          from: "Mbarara",
+          to: "Kampala",
+          time: "2023-10-27 10:00",
+          notes: "No luggage",
+          driver: "Brian Okello",
+          matatu: "UBA 456Z"
+        },
+        "Jane Smith": {
+          contact: "+256 772 123456",
+          transport: "Minibus",
+          from: "Kampala",
+          to: "Entebbe",
+          time: "2023-10-27 10:00",
+          notes: "One large suitcase.",
+          driver: "Alex Mukisa",
+          matatu: "UBA 123X"
+        },
+        "Peter Jones": {
+          contact: "+256 772 222222",
+          transport: "Sedan",
+          from: "Jinja",
+          to: "Kampala",
+          time: "2023-10-27 10:00",
+          notes: "Two passengers",
+          driver: "Diana Nansubuga",
+          matatu: "UBA 789Y"
+        },
+        "Mary Wills": {
+          contact: "+256 772 333333",
+          transport: "SUV",
+          from: "Kampala",
+          to: "Gulu",
+          time: "2023-10-27 10:00",
+          notes: "Child seat required",
+          driver: "Sarah Kintu",
+          matatu: "UBA 321W"
+        },
+        "David Brown": {
+          contact: "+256 772 444444",
+          transport: "Minibus",
+          from: "Kampala",
+          to: "Fort Portal",
+          time: "2023-10-27 10:00",
+          notes: "Wheelchair access",
+          driver: "Joseph Lwanga",
+          matatu: "UBA 654T"
+        }
+
+      };
+      const d = details[name];
+document.getElementById("details-content").innerHTML = `
+  <p><strong>Passenger:</strong> ${name}</p>
+  <p><strong>Contact:</strong> ${d.contact}</p>
+  <p><strong>Transport:</strong> ${d.transport}</p>
+  <p><strong>From:</strong> ${d.from}</p>
+  <p><strong>To:</strong> ${d.to}</p>
+  <p><strong>Time:</strong> ${d.time}</p>
+  <p><strong>Notes:</strong> ${d.notes}</p>
+  <p><strong>Driver:</strong> ${d.driver}</p>
+  <p><strong>Matatu:</strong> ${d.matatu}</p>
+  <p><strong>Status:</strong> Completed</p>
+  <p><strong>Status Time:</strong> ${d.time}</p>
+  <div class="action-buttons">
+    <button>Mark as Completed</button>
+    <button>Decline</button>
+  </div>
+`;
+    }
+    </script>
+</body>
+      
+      
+
+
+    
+      
